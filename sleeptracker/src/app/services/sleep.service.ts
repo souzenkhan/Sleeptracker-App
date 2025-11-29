@@ -8,6 +8,8 @@ import { StanfordSleepinessData } from '../data/stanford-sleepiness-data';
 })
 export class SleepService {
 	private static LoadDefaultData:boolean = true;
+	private static readonly OVERNIGHT_KEY = 'overnightData';
+	private static readonly SLEEPINESS_KEY = 'sleepinessData';
 	public static AllSleepData:SleepData[] = [];
 	public static AllOvernightData:OvernightSleepData[] = [];
 	public static AllSleepinessData:StanfordSleepinessData[] = [];
