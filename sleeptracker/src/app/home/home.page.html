@@ -1,20 +1,69 @@
-<ion-header [translucent]="true">
+<ion-header>
   <ion-toolbar>
-    <ion-title>
-      Blank
-    </ion-title>
+    <ion-title>Sleep Tracker</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content class="ion-padding">
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
-  </div>
+  <!-- Overnight Sleep Section -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Log Overnight Sleep</ion-card-title>
+    </ion-card-header>
+
+    <ion-item>
+      <ion-label position="stacked">Went to bed</ion-label>
+      <ion-datetime presentation="time-date"
+                    [(ngModel)]="bedtime"></ion-datetime>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Woke up</ion-label>
+      <ion-datetime presentation="time-date"
+                    [(ngModel)]="waketime"></ion-datetime>
+    </ion-item>
+
+    <ion-button expand="block" (click)="addOvernight()">Save Sleep</ion-button>
+  </ion-card>
+
+  <!-- Sleepiness Section -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Log Sleepiness</ion-card-title>
+    </ion-card-header>
+
+    <ion-item>
+      <ion-label>Sleepiness (1–7)</ion-label>
+      <ion-select [(ngModel)]="sleepinessLevel">
+        <ion-select-option *ngFor="let x of [1,2,3,4,5,6,7]" [value]="x">
+          {{x}}
+        </ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Time</ion-label>
+      <ion-datetime presentation="time-date"
+                    [(ngModel)]="sleepinessTime"></ion-datetime>
+    </ion-item>
+
+    <ion-button expand="block" (click)="addSleepiness()">Save Sleepiness</ion-button>
+  </ion-card>
+
+
+  <!-- Log history -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Log History</ion-card-title>
+    </ion-card-header>
+
+    <ion-list>
+      <ion-item *ngFor="let entry of allSleepData">
+        {{entry.summaryString()}}
+      </ion-item>
+    </ion-list>
+  </ion-card>
+
 </ion-content>
+

@@ -1,27 +1,58 @@
 import { Component } from '@angular/core';
-import { IonHeader, IonToolbar, IonTitle, IonContent } from '@ionic/angular/standalone';
+import { IonicModule } from '@ionic/angular';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+
 import { SleepService } from '../services/sleep.service';
-import { SleepData } from '../data/sleep-data';
 import { OvernightSleepData } from '../data/overnight-sleep-data';
 import { StanfordSleepinessData } from '../data/stanford-sleepiness-data';
 
 @Component({
   selector: 'app-home',
+  standalone: true,
   templateUrl: 'home.page.html',
   styleUrls: ['home.page.scss'],
-  imports: [IonHeader, IonToolbar, IonTitle, IonContent],
+  imports: [IonicModule, FormsModule, CommonModule],
 })
 export class HomePage {
-  constructor(public sleepService:SleepService) {
 
-	}
+  bedtime!: string;
+  waketime!: string;
+  sleepinessLevel!: number;
+  sleepinessTime!: string;
 
-	ngOnInit() {
-		console.log(this.allSleepData);
-	}
+  constructor(public sleepService: SleepService) {}
 
-	/* Ionic doesn't allow bindings to static variables, so this getter can be used instead. */
-	get allSleepData() {
-		return SleepService.AllSleepData;
-	}
+  addOvernight() {
+    if (!this.bedtime || !this.waketime) return;
+
+    const sleep = new OvernightSleepData(
+      new Date(this.bedtime),
+      new Date(this.waketime)
+    );
+
+    this.sleepService.logOvernightData(sleep);
+
+    this.bedtime = '';
+    this.waketime = '';
+  }
+
+  addSleepiness() {
+    if (!this.sleepinessLevel || !this.sleepinessTime) return;
+
+    const sleepiness = new StanfordSleepinessData(
+      this.sleepinessLevel,
+      new Date(this.sleepinessTime)
+    );
+
+    this.sleepService.logSleepinessData(sleepiness);
+
+    this.sleepinessLevel = 0;
+    this.sleepinessTime = '';
+  }
+
+  get allSleepData() {
+    return SleepService.AllSleepData;
+  }
 }
+
