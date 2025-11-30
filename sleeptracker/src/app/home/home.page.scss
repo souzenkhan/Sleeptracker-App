@@ -1,27 +1,76 @@
-#container {
+ion-content {
+  --background: #0f172a;
+}
+
+// Ion card 
+ion-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
   text-align: center;
-
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 50%;
-  transform: translateY(-50%);
+  padding: 16px;
 }
 
-#container strong {
-  font-size: 20px;
-  line-height: 26px;
+ion-card-header {
+  width: 100%;
+  text-align: center;
+  margin-bottom: 12px;
 }
 
-#container p {
-  font-size: 16px;
-  line-height: 22px;
-
-  color: #8c8c8c;
-
-  margin: 0;
+// Headers styling
+ion-card-title {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #e5e7eb;
 }
 
-#container a {
-  text-decoration: none;
+ion-item {
+  --background: transparent;
+  --color: #e5e7eb;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  width: 100%; 
+  max-width: 400px;
+  margin: 12px auto;
+  --background: #020617;
+}
+ion-datetime {
+  margin-top: 12px;
+}
+
+ion-label {
+  display: block; 
+  margin-bottom: 10px;
+  color: #cbd5f5;
+  font-size: 0.9rem;
+}
+
+ion-button {
+  margin-top: 16px;
+  width: 100%;
+  max-width: 240px;
+  --border-radius: 12px;
+  --background: #2563eb;
+}
+
+ion-list {
+  background: transparent;
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+ion-item::part(native) {
+  padding: 10px;
+  border-radius: 8px;
+}
+
+// Responsive spacing 
+@media (min-width: 768px) {
+  ion-content {
+    --padding-start: 20vw;
+    --padding-end: 20vw;
+  }
 }

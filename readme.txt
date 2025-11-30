@@ -26,6 +26,8 @@
 5. Is there anything special we need to know in order to run your code?
 
 
+- in the sleeptracker folder run: npm install @ionic/storage-angular
+
 
 --Aim for no more than two sentences for each of the following questions.--
 
