@@ -6,6 +6,9 @@ export class OvernightSleepData extends SleepData {
 
 	constructor(sleepStart:Date, sleepEnd:Date) {
 		super();
+		if (sleepEnd <= sleepStart) {
+			sleepEnd = new Date(sleepEnd.getTime() + 24 * 60 * 60 * 1000);
+		}
 		this.sleepStart = sleepStart;
 		this.sleepEnd = sleepEnd;
 	}

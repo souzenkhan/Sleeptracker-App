@@ -20,14 +20,21 @@ export class SleepService {
 	}
 
 	private async init() {
+		// Make sure storage is ready
 		await this.storage.create();
 
-		if(SleepService.LoadDefaultData) {
-		this.addDefaultData();
-		SleepService.LoadDefaultData = false;
-		}
-	}
+		// Load anything previously saved
+		await this.loadStoredData();
 
+		// If there is no data yet, seed defaults once
+		if (SleepService.LoadDefaultData && SleepService.AllSleepData.length === 0) {
+		this.addDefaultData();
+		await this.saveOvernightData();
+		await this.saveSleepinessData();
+		}
+
+		SleepService.LoadDefaultData = false;
+	}
 
 	private addDefaultData() {
 		var goToBed = new Date();
@@ -51,15 +58,89 @@ export class SleepService {
 	public logOvernightData(sleepData:OvernightSleepData) {
 		SleepService.AllSleepData.push(sleepData);
 		SleepService.AllOvernightData.push(sleepData);
+
+		this.saveOvernightData();
 	}
 
 	public logSleepinessData(sleepData:StanfordSleepinessData) {
 		SleepService.AllSleepData.push(sleepData);
 		SleepService.AllSleepinessData.push(sleepData);
+
+		this.saveSleepinessData();
 	}
 
 	//Storage placeholders
-	private async saveOvernightData() {}
-  	private async saveSleepinessData() {}
-  	private async loadStoredData() {}
+	private async saveOvernightData() {
+    try {
+      // NOTE: assumes OvernightSleepData has sleepStart / sleepEnd fields.
+      // If your class uses different names, adjust here.
+      const toStore = SleepService.AllOvernightData.map((o: any) => ({
+        sleepStart: o.sleepStart,
+        sleepEnd: o.sleepEnd,
+        loggedAt: o.loggedAt
+      }));
+      await this.storage.set(SleepService.OVERNIGHT_KEY, toStore);
+    } catch (err) {
+      console.error('Error saving overnight data', err);
+    }
+  }
+
+  // Save all sleepiness entries to storage
+  private async saveSleepinessData() {
+    try {
+      const toStore = SleepService.AllSleepinessData.map((s) => ({
+        loggedValue: s.value,       // uses getter we just added
+        loggedAt: s.loggedAt
+      }));
+      await this.storage.set(SleepService.SLEEPINESS_KEY, toStore);
+    } catch (err) {
+      console.error('Error saving sleepiness data', err);
+    }
+  }
+
+  // Load previously stored data (both overnight + sleepiness)
+  private async loadStoredData() {
+    try {
+      const overnightRaw = await this.storage.get(SleepService.OVERNIGHT_KEY);
+      const sleepinessRaw = await this.storage.get(SleepService.SLEEPINESS_KEY);
+
+      SleepService.AllOvernightData = Array.isArray(overnightRaw)
+        ? overnightRaw.map((item: any) =>
+            new OvernightSleepData(
+              new Date(item.sleepStart),
+              new Date(item.sleepEnd)
+            )
+          )
+        : [];
+
+      SleepService.AllSleepinessData = Array.isArray(sleepinessRaw)
+        ? sleepinessRaw.map((item: any) =>
+            new StanfordSleepinessData(
+              item.loggedValue,
+              new Date(item.loggedAt)
+            )
+          )
+        : [];
+
+      // Combined list used elsewhere in the app
+      SleepService.AllSleepData = [
+        ...SleepService.AllOvernightData,
+        ...SleepService.AllSleepinessData
+      ];
+    } catch (err) {
+      console.error('Error loading stored sleep data', err);
+    }
+  }
+
+	public getAllOvernightData(): OvernightSleepData[] {
+	return SleepService.AllOvernightData;
+	}
+
+	public getAllSleepinessData(): StanfordSleepinessData[] {
+	return SleepService.AllSleepinessData;
+	}
+
+	public getAllSleepData(): SleepData[] {
+	return SleepService.AllSleepData;
+	}
 }
