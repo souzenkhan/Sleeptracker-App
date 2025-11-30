@@ -21,6 +21,15 @@ export class StanfordSleepinessData extends SleepData {
 		this.loggedAt = loggedAt;
 	}
 
+	get value(): number {
+    	return this.loggedValue;
+  	}
+
+  	get description(): string {
+		return StanfordSleepinessData.ScaleValues[this.loggedValue] ?? 'Unknown sleepiness level';
+	}
+
+
 	override summaryString():string {
 		return this.loggedValue + ": " + StanfordSleepinessData.ScaleValues[this.loggedValue];
 	}
