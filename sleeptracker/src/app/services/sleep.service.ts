@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { SleepData } from '../data/sleep-data';
 import { OvernightSleepData } from '../data/overnight-sleep-data';
 import { StanfordSleepinessData } from '../data/stanford-sleepiness-data';
+import { Storage } from '@ionic/storage-angular';
 
 @Injectable({
   providedIn: 'root'
@@ -14,12 +15,19 @@ export class SleepService {
 	public static AllOvernightData:OvernightSleepData[] = [];
 	public static AllSleepinessData:StanfordSleepinessData[] = [];
 
-	constructor() {
+	constructor(private storage: Storage) {
+		this.init();
+	}
+
+	private async init() {
+		await this.storage.create();
+
 		if(SleepService.LoadDefaultData) {
-			this.addDefaultData();
+		this.addDefaultData();
 		SleepService.LoadDefaultData = false;
+		}
 	}
-	}
+
 
 	private addDefaultData() {
 		var goToBed = new Date();
@@ -49,4 +57,9 @@ export class SleepService {
 		SleepService.AllSleepData.push(sleepData);
 		SleepService.AllSleepinessData.push(sleepData);
 	}
+
+	//Storage placeholders
+	private async saveOvernightData() {}
+  	private async saveSleepinessData() {}
+  	private async loadStoredData() {}
 }
