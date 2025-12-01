@@ -21,16 +21,41 @@ export class HomePage {
   sleepinessLevel!: number;
   sleepinessTime!: string;
 
+  overnightError: string | null = null;
+  sleepinessError: string | null = null;
+
+    scaleValues = StanfordSleepinessData.ScaleValues
+    .map((label, index) => ({ index, label }))
+    .filter(item => item.index !== 0);
+
+
   constructor(public sleepService: SleepService) {}
 
   addOvernight() {
-    if (!this.bedtime || !this.waketime) return;
+    this.overnightError = null; // clear previous error
 
-    const sleep = new OvernightSleepData(
-      new Date(this.bedtime),
-      new Date(this.waketime)
-    );
+    if (!this.bedtime || !this.waketime) {
+      this.overnightError = 'Please select both a bedtime and a wake time.';
+      return;
+    }
 
+    const start = new Date(this.bedtime);
+    const end = new Date(this.waketime);
+    const now = new Date();
+
+    // Prevent future time
+    if (start > now || end > now) {
+      this.overnightError = 'You cannot log sleep for a time in the future.';
+      return;
+    }
+
+    // Prevent wake time before sleep time
+    if (end <= start) {
+      this.overnightError = 'Wake time must be after your bedtime.';
+      return;
+    }
+
+    const sleep = new OvernightSleepData(start, end);
     this.sleepService.logOvernightData(sleep);
 
     this.bedtime = '';
@@ -38,11 +63,24 @@ export class HomePage {
   }
 
   addSleepiness() {
-    if (!this.sleepinessLevel || !this.sleepinessTime) return;
+    this.sleepinessError = null; // clear previous error
+
+    if (!this.sleepinessLevel || !this.sleepinessTime) {
+      this.sleepinessError = 'Please select a sleepiness level and time.';
+      return;
+    }
+
+    const loggedTime = new Date(this.sleepinessTime);
+    const now = new Date();
+
+    if (loggedTime > now) {
+      this.sleepinessError = 'You cannot log sleepiness for a future time.';
+      return;
+    }
 
     const sleepiness = new StanfordSleepinessData(
       this.sleepinessLevel,
-      new Date(this.sleepinessTime)
+      loggedTime
     );
 
     this.sleepService.logSleepinessData(sleepiness);
@@ -50,6 +88,7 @@ export class HomePage {
     this.sleepinessLevel = 0;
     this.sleepinessTime = '';
   }
+
 
   get allSleepData() {
     return SleepService.AllSleepData;
