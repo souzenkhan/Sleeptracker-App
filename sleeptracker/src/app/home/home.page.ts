@@ -25,7 +25,24 @@ export class HomePage {
   sleepinessError: string | null = null;
 
     scaleValues = StanfordSleepinessData.ScaleValues
-    .map((label, index) => ({ index, label }))
+      .map((label, index) => {
+      const emojis = [
+        '',          
+        '🌞',        
+        '🙂',        
+        '😐',       
+        '😕',       
+        '😴',       
+        '🥱',     
+        '💤'     
+      ];
+
+      return {
+        index,
+        label,
+        emoji: emojis[index] || ''
+      };
+    })
     .filter(item => item.index !== 0);
 
 

@@ -78,3 +78,17 @@ ion-item::part(native) {
     --padding-end: 20vw;
   }
 }
+
+.field-icon {
+  width: 32px;        
+  height: 32px;
+  margin-left: 0.4rem;
+  vertical-align: middle;
+}
+
+.title-icon {
+  width: 32px;        
+  height: 32px;
+  margin-left: 8px;
+  vertical-align: middle;
+}
