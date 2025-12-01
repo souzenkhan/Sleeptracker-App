@@ -12,6 +12,15 @@ export class OvernightSleepData extends SleepData {
 		this.sleepStart = sleepStart;
 		this.sleepEnd = sleepEnd;
 	}
+	
+	getSleepStart(): Date {
+		return this.sleepStart;
+	}
+
+	getSleepEnd(): Date {
+		return this.sleepEnd;
+	}
+
 
 	override summaryString():string {
 		var sleepStart_ms = this.sleepStart.getTime();

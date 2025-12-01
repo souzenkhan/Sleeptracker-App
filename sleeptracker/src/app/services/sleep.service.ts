@@ -68,79 +68,78 @@ export class SleepService {
 
 		this.saveSleepinessData();
 	}
-
-	//Storage placeholders
+	// Storing Overnight Sleep Data
 	private async saveOvernightData() {
-    try {
-      // NOTE: assumes OvernightSleepData has sleepStart / sleepEnd fields.
-      // If your class uses different names, adjust here.
-      const toStore = SleepService.AllOvernightData.map((o: any) => ({
-        sleepStart: o.sleepStart,
-        sleepEnd: o.sleepEnd,
-        loggedAt: o.loggedAt
-      }));
-      await this.storage.set(SleepService.OVERNIGHT_KEY, toStore);
-    } catch (err) {
-      console.error('Error saving overnight data', err);
-    }
-  }
+	try {
+		const toStore = SleepService.AllOvernightData.map(o => ({
+		sleepStart: o.getSleepStart(),
+		sleepEnd: o.getSleepEnd()
+		}));
 
-  // Save all sleepiness entries to storage
-  private async saveSleepinessData() {
-    try {
-      const toStore = SleepService.AllSleepinessData.map((s) => ({
-        loggedValue: s.value,       // uses getter we just added
-        loggedAt: s.loggedAt
-      }));
-      await this.storage.set(SleepService.SLEEPINESS_KEY, toStore);
-    } catch (err) {
-      console.error('Error saving sleepiness data', err);
-    }
-  }
+		await this.storage.set(SleepService.OVERNIGHT_KEY, toStore);
+	} catch (err) {
+		console.error('Error saving overnight data', err);
+	}
+	}
 
-  // Load previously stored data (both overnight + sleepiness)
-  private async loadStoredData() {
-    try {
-      const overnightRaw = await this.storage.get(SleepService.OVERNIGHT_KEY);
-      const sleepinessRaw = await this.storage.get(SleepService.SLEEPINESS_KEY);
+	// Storing sleepiness
 
-      SleepService.AllOvernightData = Array.isArray(overnightRaw)
-        ? overnightRaw.map((item: any) =>
-            new OvernightSleepData(
-              new Date(item.sleepStart),
-              new Date(item.sleepEnd)
-            )
-          )
-        : [];
+	private async saveSleepinessData() {
+		try {
+		const toStore = SleepService.AllSleepinessData.map((s: any) => ({
+			loggedValue: s.value ?? s.sleepiness,
+			loggedAt: s.loggedAt
+		}));
 
-      SleepService.AllSleepinessData = Array.isArray(sleepinessRaw)
-        ? sleepinessRaw.map((item: any) =>
-            new StanfordSleepinessData(
-              item.loggedValue,
-              new Date(item.loggedAt)
-            )
-          )
-        : [];
+		await this.storage.set(SleepService.SLEEPINESS_KEY, toStore);
+		} catch (err) {
+		console.error('Error saving sleepiness data', err);
+		}
+	}
 
-      // Combined list used elsewhere in the app
-      SleepService.AllSleepData = [
-        ...SleepService.AllOvernightData,
-        ...SleepService.AllSleepinessData
-      ];
-    } catch (err) {
-      console.error('Error loading stored sleep data', err);
-    }
-  }
+	// Loading Overnight Sleep and Sleepiness from the DB
+
+	private async loadStoredData() {
+		try {
+		const overnightRaw = await this.storage.get(SleepService.OVERNIGHT_KEY);
+		const sleepinessRaw = await this.storage.get(SleepService.SLEEPINESS_KEY);
+
+		SleepService.AllOvernightData = Array.isArray(overnightRaw)
+			? overnightRaw.map((item: any) =>
+			new OvernightSleepData(
+			new Date(item.sleepStart),
+			new Date(item.sleepEnd)
+			)
+			)
+			: [];
+
+		SleepService.AllSleepinessData = Array.isArray(sleepinessRaw)
+			? sleepinessRaw.map((item: any) =>
+				new StanfordSleepinessData(
+				item.loggedValue,
+				new Date(item.loggedAt)
+				)
+			)
+			: [];
+
+		SleepService.AllSleepData = [
+			...SleepService.AllOvernightData,
+			...SleepService.AllSleepinessData
+		];
+		} catch (err) {
+		console.error('Error loading stored sleep data', err);
+		}
+	}
 
 	public getAllOvernightData(): OvernightSleepData[] {
-	return SleepService.AllOvernightData;
+		return SleepService.AllOvernightData;
 	}
 
 	public getAllSleepinessData(): StanfordSleepinessData[] {
-	return SleepService.AllSleepinessData;
+		return SleepService.AllSleepinessData;
 	}
 
 	public getAllSleepData(): SleepData[] {
-	return SleepService.AllSleepData;
+		return SleepService.AllSleepData;
 	}
-}
+	}
