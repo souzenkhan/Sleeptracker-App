@@ -1,34 +1,49 @@
 <ion-header>
   <ion-toolbar>
-    <ion-title>Sleep Tracker</ion-title>
+    <ion-title>
+      Sleep Tracker
+      <ion-icon src="assets/icon/moon-clear-line.svg" class="title-icon"></ion-icon>
+    </ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content class="ion-padding">
 
   <!-- Overnight Sleep Section -->
-  <ion-card>
-    <ion-card-header>
-      <ion-card-title>Log Overnight Sleep</ion-card-title>
-    </ion-card-header>
+<ion-card>
+  <ion-card-header>
+    <ion-card-title>Log Overnight Sleep</ion-card-title>
+  </ion-card-header>
 
-    <ion-item>
-      <ion-label position="stacked">Went to bed</ion-label>
-      <ion-datetime presentation="time-date"
-                    [(ngModel)]="bedtime"></ion-datetime>
-    </ion-item>
+  <!-- Went to bed -->
+  <ion-item>
+    <ion-label position="stacked">
+      Went to bed
+      <ion-icon src="assets/icon/bed.svg" class="field-icon"></ion-icon>
+    </ion-label>
+    <ion-datetime
+      presentation="time-date"
+      [(ngModel)]="bedtime">
+    </ion-datetime>
+  </ion-item>
 
-    <ion-item>
-      <ion-label position="stacked">Woke up</ion-label>
-      <ion-datetime presentation="time-date"
-                    [(ngModel)]="waketime"></ion-datetime>
-    </ion-item>
+  <!-- Woke up -->
+  <ion-item>
+    <ion-label position="stacked">
+      Woke up
+      <ion-icon src="assets/icon/sun.svg" class="field-icon"></ion-icon>
+    </ion-label>
+    <ion-datetime
+      presentation="time-date"
+      [(ngModel)]="waketime">
+    </ion-datetime>
+  </ion-item>
 
-    <ion-button expand="block" (click)="addOvernight()">Save Sleep</ion-button>
-    <ion-text color="danger" *ngIf="overnightError">
-      <p>{{ overnightError }}</p>
-    </ion-text>
-  </ion-card>
+  <ion-button expand="block" (click)="addOvernight()">Save Sleep</ion-button>
+  <ion-text color="danger" *ngIf="overnightError">
+    <p>{{ overnightError }}</p>
+  </ion-text>
+</ion-card>
 
   <!-- Sleepiness Section -->
   <ion-card>
@@ -40,10 +55,11 @@
       <ion-label position="stacked">Sleepiness </ion-label>
       <ion-select [(ngModel)]="sleepinessLevel" placeholder="How sleepy are you?">
         <ion-select-option *ngFor="let s of scaleValues" [value]="s.index">
-          {{ s.index }} – {{ s.label }}
+          {{ s.index }} – {{ s.emoji }} {{ s.label }}
         </ion-select-option>
       </ion-select>
     </ion-item>
+
 
     <ion-item>
       <ion-label position="stacked">Time</ion-label>
