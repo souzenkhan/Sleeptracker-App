@@ -1,2 +1,5 @@
 // For information on how to create your own theme, please see:
 // http://ionicframework.com/docs/theming/
+
+// always keep in dark mode regardless of device settings
+@import '@ionic/angular/css/palettes/dark.always.css';

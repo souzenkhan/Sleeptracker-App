@@ -33,4 +33,30 @@ export class StanfordSleepinessData extends SleepData {
 	override summaryString():string {
 		return this.loggedValue + ": " + StanfordSleepinessData.ScaleValues[this.loggedValue];
 	}
+
+	setValue(value: number) {
+	if (value >= 1 && value <= 7) {
+		this.loggedValue = value;
+	}
+	}
+
+	override dateString(): string {
+
+		const hour = this.loggedAt.getHours();
+		const dateFormatted = this.loggedAt.toLocaleDateString('en-US', {
+			weekday: 'long',
+			month: 'long',
+			day: 'numeric'
+		});
+
+		// Night time is evening or early morning
+		if (hour >= 18 || hour < 4) {
+			return "Night of " + dateFormatted;
+		}
+		// any other time is considered day time 
+		return "Day of " + dateFormatted;
+		}
+
+
+
 }

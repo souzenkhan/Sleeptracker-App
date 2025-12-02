@@ -1,3 +1,6 @@
+ion-title{
+  font-size: 1.5rem;
+}
 ion-content {
   --background: linear-gradient(180deg, #020617, #03112f);
   color: #e5e7eb;
@@ -21,10 +24,9 @@ ion-card-header {
   text-align: center;
   margin-bottom: 12px;
 }
-
 // Headers styling
 ion-card-title {
-  font-size: 1.2rem;
+  font-size: 1.5rem;
   font-weight: 600;
   color: #e5e7eb;
 }
@@ -35,6 +37,9 @@ ion-item {
   border-radius: 8px;
   max-width: 400px;
   margin: 12px auto;
+}
+ion-item ion-label {
+  font-size: 1.5 rem;
 }
 
 ion-select {
@@ -91,4 +96,38 @@ ion-item::part(native) {
   height: 32px;
   margin-left: 8px;
   vertical-align: middle;
+}
+
+//Icon buttons styling
+.tiny-icon {
+  --background: transparent;
+  --padding-start: 0;
+  --padding-end: 0;
+
+  min-width: 36px !important;
+  width: 36px !important;
+  height: 36px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+//Icon image styling
+.icon-img {
+  width: 26px;
+  height: 26px;
+  display: block;
+}
+
+.tiny-icon:active {
+  opacity: 0.7;
+}
+
+.tiny-icon.danger {
+  filter: brightness(0.9);
+}
+
+.tiny-icon + .tiny-icon {
+  margin-left: 16px;
 }

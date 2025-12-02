@@ -73,21 +73,118 @@
     </ion-text>
   </ion-card>
 
-
-  <!-- Log history -->
+  <!-- Overnight Logs Section -->
   <ion-card>
+
     <ion-card-header>
-      <ion-card-title>Log History</ion-card-title>
+      <ion-card-title>Overnight Sleep Logs</ion-card-title>
     </ion-card-header>
 
     <ion-list>
-    <ion-item *ngFor="let entry of allSleepData">
-      <ion-label>
-        <h2>{{ entry.summaryString() }}</h2>
-        <p>{{ entry.dateString() }}</p>
-      </ion-label>
-    </ion-item>
+      <ng-container *ngFor="let entry of sleepService.getAllOvernightData()">
+
+        <ion-item>
+          <ion-label>
+            <h2>{{ entry.summaryString() }}</h2>
+            <p>{{ entry.dateString() }}</p>
+          </ion-label>
+
+          <!-- Edit and delete buttons -->
+          <ion-button
+            fill="clear"
+            class="tiny-icon"
+            (click)="editEntry(entry)">
+            <img src="assets/icon/edit.svg" alt="Edit" class="icon-img" />
+          </ion-button>
+
+          <ion-button
+            fill="clear"
+            class="tiny-icon danger"
+            (click)="deleteEntry(entry)">
+            <img src="assets/icon/delete.svg" alt="Delete" class="icon-img" />
+          </ion-button>
+        </ion-item>
+
+        <!-- Editing entry section (For Overnight Sleep Logs)-->
+        <ion-card *ngIf="editingEntry === entry">
+
+          <ion-item>
+            <ion-label position="stacked">Bedtime</ion-label>
+            <ion-datetime [(ngModel)]="editBedtime" presentation="time-date"></ion-datetime>
+          </ion-item>
+
+          <ion-item>
+            <ion-label position="stacked">Wake Time</ion-label>
+            <ion-datetime [(ngModel)]="editWakeTime" presentation="time-date"></ion-datetime>
+          </ion-item>
+
+          <ion-button expand="block" color="success" (click)="saveEdit()">Save</ion-button>
+          <ion-button expand="block" color="medium" (click)="cancelEdit()">Cancel</ion-button>
+
+        </ion-card>
+
+      </ng-container>
     </ion-list>
+
+  </ion-card>
+
+  <!-- Sleep Logs Section -->
+  <ion-card>
+
+    <ion-card-header>
+      <ion-card-title>Sleepiness Logs</ion-card-title>
+    </ion-card-header>
+
+    <ion-list>
+      <ng-container *ngFor="let entry of sleepService.getAllSleepinessData()">
+
+        <ion-item>
+          <ion-label>
+            <h2>{{ entry.summaryString() }}</h2>
+            <p>{{ entry.dateString() }}</p>
+          </ion-label>
+
+          <!-- Edit and Delete buttons -->
+          <ion-button
+            fill="clear"
+            class="tiny-icon"
+            (click)="editEntry(entry)">
+            <img src="assets/icon/edit.svg" alt="Edit" class="icon-img" />
+          </ion-button>
+
+          <ion-button
+            fill="clear"
+            class="tiny-icon danger"
+            (click)="deleteEntry(entry)">
+            <img src="assets/icon/delete.svg" alt="Delete" class="icon-img" />
+          </ion-button>
+        </ion-item>
+
+        <!-- Editing entry (For Sleepiness) -->
+        <ion-card *ngIf="editingEntry === entry">
+
+          <ion-item>
+            <ion-label position="stacked">Sleepiness</ion-label>
+            <ion-select [(ngModel)]="editSleepinessLevel">
+              <ion-select-option *ngFor="let s of scaleValues" [value]="s.index">
+                {{ s.index }} – {{ s.emoji }} {{ s.label }}
+              </ion-select-option>
+            </ion-select>
+          </ion-item>
+
+          <ion-item>
+            <ion-label position="stacked">Time</ion-label>
+            <ion-datetime [(ngModel)]="editSleepinessTime" presentation="time-date"></ion-datetime>
+          </ion-item>
+
+          <ion-button expand="block" color="success" (click)="saveEdit()">Save</ion-button>
+          <ion-button expand="block" color="medium" (click)="cancelEdit()">Cancel</ion-button>
+
+        </ion-card>
+
+      </ng-container>
+    </ion-list>
+
   </ion-card>
 
 </ion-content>
