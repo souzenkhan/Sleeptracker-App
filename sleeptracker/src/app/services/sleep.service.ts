@@ -142,4 +142,31 @@ export class SleepService {
 	public getAllSleepData(): SleepData[] {
 		return SleepService.AllSleepData;
 	}
+
+	deleteEntry(entry: SleepData) {
+
+		// Remove from AllSleepData
+		SleepService.AllSleepData =
+			SleepService.AllSleepData.filter(e => e !== entry);
+
+		// Remove from specific list
+		if (entry instanceof OvernightSleepData) {
+			SleepService.AllOvernightData =
+			SleepService.AllOvernightData.filter(e => e !== entry);
+			this.saveOvernightData();
+		}
+
+		if (entry instanceof StanfordSleepinessData) {
+			SleepService.AllSleepinessData =
+			SleepService.AllSleepinessData.filter(e => e !== entry);
+			this.saveSleepinessData();
+		}
+		}
+
+		saveAll() {
+			this.saveOvernightData();
+			this.saveSleepinessData();
+		}
+
+
 	}
