@@ -31,6 +31,7 @@
 
 5. Is there anything special we need to know in order to run your code?
 
+To successfully run the application, follow these steps: 
 - [Ionic CLI] First, install the Ionic Command Line Interface from the project root with npm install -g @ionic/cli
 - [Database] In the sleeptracker folder run: npm install @ionic/storage-angular 
 - [Necessary packages] While still in the sleeptracker folder run npm install 
@@ -46,7 +47,9 @@
 
 7. Did you design your app specifically for iOS or Android, or both?
 
--We designed it for both platforms, but with a focus on iOS' best design guidelines. 
+-We designed it for both platforms, but with a focus on iOS' best design guidelines including a clean flow, easy to access buttons, 
+seamless adaptation focusing on clean design, ability to revert decisions (editing log history) among others. 
+
 
 8. How can a person log overnight sleep in your app? Why did you choose to support logging overnight sleep in this way?
 
@@ -78,4 +81,5 @@ We chose this approach because the time picker is quick, and well-suited for our
 
 14. How does your app implement or follow principles of good mobile design?
 -Our app uses a simple single-column layout with large, easy-to-tap buttons (following ios guidelines), strong contrast through dark mode, a consistent aesthetic, and clear visual hierarchy. 
-The card-based sections make the app easy to scan and reduce input effort. Our app also allows editing previously entered data and deletion through the ability to modify previously entered logs (which then reflects in the database).
+The card-based sections make the app easy to scan and reduce input effort. Our app also allows editing previously entered data and deletion through the ability to modify previously entered logs 
+(which then reflects in the database, see 1:14 timestamp for demo (reloading the screen still retains info in the data base)).
